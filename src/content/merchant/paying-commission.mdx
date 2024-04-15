@@ -15,7 +15,7 @@ We support multiple payment methods. You can pay influencer commission by cash o
 **Supported cash payment methods**
 
 - Paypal
-- Manual bank account transfers
+- Manual bank account transfer (requires manual payment via 3rd party banking solution)
 
 **Supported in-store credit payment methods**
 
@@ -73,24 +73,24 @@ This is the default setting. It uses `PayPal adaptive payments` technology.
 #### Limitations
 
 - You can only pay 6 influencers at a time. This is a limitation of `PayPal adaptive payments`, the technology that this payment method uses. The `advanced` solution does not have this limitation. We recommend `advanced` for this reason.
-- Some users have experienced intermittent outage or transaction rejection issues with PayPal's service when using `simple` (the solution is to use `advanced`). 
+- Some users have experienced intermittent outage or transaction rejection issues with PayPal's service when using `simple` (the solution is to use `advanced`).
 
 #### How it works
 
 When you pay using this payment method:
 
 - We automatically create a PayPal payment and open a PayPal `popup window`. Your browser must **allow popups** from vwa.la.
-- Paypal will then ask you to log in and `approve the payment`. 
+- Paypal will then ask you to log in and `approve the payment`.
 - Once the transaction is approved, your influencers will be notified of their payment via email (from both us and PayPal).
 - Your orders and payment history pages will automatically update to show the current status of the payment (i.e. completed, pending recipient action etc.)
 
-To cancel the payment, **DO NOT** close the window. Instead, click the cancel button on the PayPal payment form (the grey button in the screenshot below). Otherwise the order commission that was to be paid via the payment will be locked. This lock is automatically released after 24 hours. 
+To cancel the payment, **DO NOT** close the window. Instead, click the cancel button on the PayPal payment form (the grey button in the screenshot below). Otherwise the order commission that was to be paid via the payment will be locked. This lock is automatically released after 24 hours.
 
 ![](../../images/merchant/2018-12-03-21-38-51.png)
 
 #### Important notes about the `simple` method
 
-- We pay influencers using the currency of your store. 
+- We pay influencers using the currency of your store.
 - If the payment does not transfer immediately, the recipient has 24 hours to accept the payment before PayPal will reverse their payment and return funds to your account.
 - PayPal limits us to paying a maximum of 6 people at a time. This is a limitation that affects all users of PayPal's adaptive payments broker solution. To work around this issue, simply replay the "Pay all by PayPal" step until all influencers are paid. If you are making payments each month, this should not be an issue. For larger merchants, we are looking at implementing a PayPal per-approval step which will allow you to grant vwa.la the ability to automate payments from your PayPal account.
 
@@ -110,7 +110,7 @@ This is our recommended approach. It uses `PayPal PayOuts API` technology.
 - One time setup step.
 - Requires a PayPal business account with the `PayPal Payouts` feature enabled.
 - Requires that you share with us a PayPal API key that allows us to send payments on your behalf. Note: See our notes section below for more information on how we securely store your data.
-- PayPal will charge you (the sender) a [transaction fee](https://developer.paypal.com/docs/payouts/reference/fees/). The recipient (the influencer) will not pay any fees. 
+- PayPal will charge you (the sender) a [transaction fee](https://developer.paypal.com/docs/payouts/reference/fees/). The recipient (the influencer) will not pay any fees.
 
 #### How it works
 
@@ -127,35 +127,35 @@ See the `PayPal advanced setup` section below for detailed instructions.
 #### Important notes about the `advanced` method
 
 - We pay influencers using the currency of your store. You must ensure that your PayPal account has funds in this currency.
-- PayPal will charge you (the sender) a [transaction fee](https://developer.paypal.com/docs/payouts/reference/fees/). The recipient (the influencer) will not pay any fees. 
-- If the payment does not transfer immediately, the recipient has 30 days to accept the payment before PayPal will reverse their payment and return funds to your account. 
-- Your PayPal API key is secured stored in a network isolated database using 256-bit AES encryption. The encryption algorithm uses a randomly generated GUID and salt, both unique to your account. Furthermore, once received, we never transmit this key, hash or salt outside of our internet isolated subnet. 
+- PayPal will charge you (the sender) a [transaction fee](https://developer.paypal.com/docs/payouts/reference/fees/). The recipient (the influencer) will not pay any fees.
+- If the payment does not transfer immediately, the recipient has 30 days to accept the payment before PayPal will reverse their payment and return funds to your account.
+- Your PayPal API key is secured stored in a network isolated database using 256-bit AES encryption. The encryption algorithm uses a randomly generated GUID and salt, both unique to your account. Furthermore, once received, we never transmit this key, hash or salt outside of our internet isolated subnet.
 
 ### Important notes about PayPal
 
-#### Supported PayPal currencies 
+#### Supported PayPal currencies
 
 PayPal supports the following currencies:
 
 <code>
-USD 
-AUD 
-EUR 
-GBP 
-CAD 
-HKD 
-JPY 
-NZD 
-SGD 
-CHF 
-MXN 
-PHP 
-TWD 
-THB 
-SEK 
-PLN 
-NOK 
-DKK 
+USD
+AUD
+EUR
+GBP
+CAD
+HKD
+JPY
+NZD
+SGD
+CHF
+MXN
+PHP
+TWD
+THB
+SEK
+PLN
+NOK
+DKK
 CZK
 </code>
 
@@ -170,10 +170,10 @@ Russia, Afghanistan, Democratic People's Republic of Korea (North Korea), Bangla
 </code>
 
 #### What if the recipient (influencer) doesn't have a PayPal account?
-This isn't an issue. PayPal payments will work even if the recipient does not have a PayPal account. The influencer will simply need to create a PayPal account using the same email address that they use for vwa.la to receive their payments. 
+This isn't an issue. PayPal payments will work even if the recipient does not have a PayPal account. The influencer will simply need to create a PayPal account using the same email address that they use for vwa.la to receive their payments.
 
 #### What if the recipient's PayPal account is invalid/restricted?
-We (and PayPal) will notify any influencer if their PayPal account is incomplete and requires their attention before PayPal will complete payment. Our orders feature will exclude paying out problematic influencers for 1 week after such an event. This means you can continue paying out other influencers whilst they fix their issue. 
+We (and PayPal) will notify any influencer if their PayPal account is incomplete and requires their attention before PayPal will complete payment. Our orders feature will exclude paying out problematic influencers for 1 week after such an event. This means you can continue paying out other influencers whilst they fix their issue.
 
 #### Are there fees? Who pays them?
 PayPal transactions incur a small transaction fee. The fee will be incurred by the recipient (the influencer). We recommend that you communicate this with your influencers to avoid confusion.
@@ -182,7 +182,7 @@ PayPal transactions incur a small transaction fee. The fee will be incurred by t
 PayPal takes security and fraud very seriously. If you see this message when trying to transfer money, you'll need to ensure that your bank account is linked to your PayPal account. This process is simple and is secure/safe. PayPal will make 2-3 small deposits into your bank account and will ask you to verify them. Once verified you'll be able to pay your influencers without issue.
 
 #### vwa.la says that my commission payment is pending, what does that mean?
-If the influencer does not yet have a PayPal account, payments will be marked as pending. Once the influencer creates their PayPal account, they will claim your payment and the transaction will be marked as `paid`. 
+If the influencer does not yet have a PayPal account, payments will be marked as pending. Once the influencer creates their PayPal account, they will claim your payment and the transaction will be marked as `paid`.
 
 #### I support multiple currencies, which one does vwa.la use?
 Your store may allow for the user to change currency. However, Shopify only supports a single operating currency. This means that from Shopify's perspective, all products and customer orders are always in your operating currency. vwa.la only uses your operating currency when calculating commission calculations and making payments.
@@ -195,34 +195,41 @@ You can choose to pay your influencers their commission using store credit.
 
 To pay using this payment method:
 
-- Go to the influencer page and sort the table by the commission payable column (from most to least). This will allow you to see which influencers have unpaid commission that is payable at this time (Note: To learn more about payment rules and how to customise them, see the payment rules section below). 
-- Select 1 or more influencers who you wish to pay commission. 
+- Go to the influencer page and sort the table by the commission payable column (from most to least). This will allow you to see which influencers have unpaid commission that is payable at this time (Note: To learn more about payment rules and how to customise them, see the payment rules section below).
+- Select 1 or more influencers who you wish to pay commission.
 - Then in the `actions` menu above the table, click `pay commission`.
 - Choose the `store credit` option in the `how to pay` field
-- Click `next` to preview the commission amount that is to be paid. The preview will show all influencers that are to be paid commission and the amount they will receive. The `code` column will specify the credit code that we will automatically create for each influencer in the payment. This code is a single use, fixed amount shopify discount code. 
+- Click `next` to preview the commission amount that is to be paid. The preview will show all influencers that are to be paid commission and the amount they will receive. The `code` column will specify the credit code that we will automatically create for each influencer in the payment. This code is a single use, fixed amount shopify discount code.
 - Click `pay`.
-- We will then automatically create the store credit codes and notify each influencer. 
-- You can track your payment history on the `payments` page. 
+- We will then automatically create the store credit codes and notify each influencer.
+- You can track your payment history on the `payments` page.
 - You can `cancel` a credit payment via the `payments` page.
 
-## By Bank Account
+## Manual bank transfer
 
-You can choose to pay your influencers their commission outside of vwa.la, using your bank account or another means of manual transfer.
+You can choose to pay your influencers their commission outside of vwa.la. This method is only partially automated. It marks commission in vwa.la as paid, but then requires you to do the payment outside of vwa.la manually.
+
+### Benefits
+
+- Flexibility to use a non-PayPal payment method of your choice, whilst ensuring that your influencer commission owed/paid stats in vwa.la are kept up to date.
 
 ### Limitations
 
-- Unlike our PayPal integration, this payment method is not automated.
+- Unlike our PayPal integration, this payment method is not fully automated.
+- You'll need to manage Bank Account details from your influencers. For security compliance reasons we don't store influencer bank account details in our database.
 
 ### How it works
 
 To pay using this payment method:
 
-- Click `pay by commission` to open the payment form.
+- Go to the `influencer` page and click `actions > pay by commission` to open the payment form.
 - Choose the `manual` transfer option in the `who to pay` field.
-- Click `next` to preview the commission amount that is to be paid.
-- Click `pay` to complete the payment. This will update the status of the selected influencer orders as commission `paid` and will notify the affected influencers. You'll then need to handle the actual transfer of money yourself outside of [vwa.la.](https://vwa.la).
-- We will then mark the affected orders as 'commission paid' and will send a notification to the influencer with their gift card / discount code information.
-- You can track your payment history on the `payments` page.
+- Click `next` to preview which influencers will be paid commission and the amount each will receive.
+- Click `pay` to complete the payment.
+   - This will update the status of all influencer commission included in the payment as `paid`
+   - No money will be transferred.
+   - The app will display the amount that each influencer is to be paid manually outside of vwa.la. You'll then need to handle the actual transfer of money yourself outside of vwa.la using the bank account of your choice.
+- You can track your payment history on the `payments` page. The recipients column will also display who was paid
 
 ## Transferwise
 
@@ -230,7 +237,7 @@ We are investigating the potential of using Transferwise to pay out influencer c
 
 ## Cryptocurrency
 
-We are investigating the potential of using Cryptocurrency to pay out influencer commission. Is this important to you? Feedback is highly welcome.
+We are investigating the potential of using Cryptocurrency to pay out influencer commission. Recent technology advancements such as those from Circle and their USDC over Solana offering are promising, but they do not yet offer the same functionality that we need and there are concerns over fees. Is this important to you? Feedback is highly welcome.
 
 ## FAQ
 
@@ -261,7 +268,7 @@ This is normal behaviour. This occurs when:
 
 ### What are payment rules?
 
-Payment rules ensure that you do not pay commission on newly created orders that may change (i.e. cancelled, refunded or amended). 
+Payment rules ensure that you do not pay commission on newly created orders that may change (i.e. cancelled, refunded or amended).
 
 Therefore to prevent incorrect commission payments, you can only pay commission when the following `payment rules` are satisifed:
 
@@ -273,27 +280,27 @@ Therefore to prevent incorrect commission payments, you can only pay commission 
    - Earned a minimum commission amount or;
    - Generated a minimum number of orders
 
-All of these rules are **customisable** (see below). 
+All of these rules are **customisable** (see below).
 
 ### How can I customise my payable commission rules?
 
 Commission payment rules can be customised via `customise > commission payment rules`. Changing the rules here, will affect all future payments.
 
-If you wish to override your payment rules for a single payment only, you can do so from within the `pay commission` form. E.g. from the `payment`, `influencer` or `orders` table, select `pay commission` in the actions menu. When the form opens, go to the `prepare payment` step and then click `customise` to reveal a list of payment customisation options. 
+If you wish to override your payment rules for a single payment only, you can do so from within the `pay commission` form. E.g. from the `payment`, `influencer` or `orders` table, select `pay commission` in the actions menu. When the form opens, go to the `prepare payment` step and then click `customise` to reveal a list of payment customisation options.
 
 ### I could not make a PayPal payment
 
 If you are using our `simple` PayPal integration (default) to pay your influencer's their commission, then you may experience the following issue:
 
 - Your payment is in a `pending approval` or `cancelled` state because you did not `approve` the PayPal transaction. This occurs when:
-   - Your browser blocked vwa.la from opening the PayPal approval popup window or; 
-   - The PayPal popup appeared, but you did not approve (or cancel) the payment approval form or; 
+   - Your browser blocked vwa.la from opening the PayPal approval popup window or;
+   - The PayPal popup appeared, but you did not approve (or cancel) the payment approval form or;
    - The PayPal popup appeared and you approved the payment, but PayPal gave an error when approving the payment;
 
 If PayPal rejected your payment, you will receive either one of the following errors:
 
 - PayPal displayed a `service outage` error or;
-- PayPal displayed a `payment can not be made at this time` error.  
+- PayPal displayed a `payment can not be made at this time` error.
 
 #### What do I do If i get a `service outage` error from PayPal?
 
@@ -314,7 +321,7 @@ If you receive a `the receiver does not accept payments in this currency` error,
 This means that when you used the `pay commission` form, we created a PayPal payment but you did/could not approve it. As a result:
 
 - No money has or will be transferred from your PayPal account
-- The influencer orders affected by the commission payment are in a temporarilly `locked` status. The lock prevents double payment of your commission and will be automatically released in a few hours once the PayPal transation expires. When the lock is released we will automatically update our records to show that the payment was cancelled. 
+- The influencer orders affected by the commission payment are in a temporarilly `locked` status. The lock prevents double payment of your commission and will be automatically released in a few hours once the PayPal transation expires. When the lock is released we will automatically update our records to show that the payment was cancelled.
 - Once the lock is released you can retry the payment.
 - If you continue to experience PayPal errors, you should switch to our `advanced` PayPal integration (documented above). This uses a more advanced PayPal technology behind the scenes.
 
@@ -322,7 +329,7 @@ This means that when you used the `pay commission` form, we created a PayPal pay
 
 If you want to use PayPal, then yes, you require a PayPal account.
 
-Previously we supported the ability to pay anonymously using credit card (a `guest` checkout), however due to technical limitations with how PayPal works, we can no longer support it. 
+Previously we supported the ability to pay anonymously using credit card (a `guest` checkout), however due to technical limitations with how PayPal works, we can no longer support it.
 
 ### Other
 
@@ -340,7 +347,7 @@ Summary:
 
 ### Step 1: PayPal business account setup
 
-If your PayPal account is not a business account, you must: 
+If your PayPal account is not a business account, you must:
 
 - Log into your [PayPal account](https://www.paypal.com) and;
 - Upgrade it to a business account. This step will require you to link and verify your bank account as well as specify your business number for tax purposes.
@@ -348,7 +355,7 @@ If your PayPal account is not a business account, you must:
 ### Step 2: Enable `PayPal PayOuts`
 
 - Go to https://developer.paypal.com/developer/accountStatus/
-- Ensure that `PayOuts` is enabled (a green tick in both the sandbox and live columns of the table below). It make take 24 hours for this change to take effect. 
+- Ensure that `PayOuts` is enabled (a green tick in both the sandbox and live columns of the table below). It make take 24 hours for this change to take effect.
 ![](../../images/merchant/pp-enable-payouts.png)
 - Non-US customers will need to contact PayPal support by [phone](https://www.paypal.com/au/smarthelp/contact-us) or [email](https://www.paypal-support.com/s/contactsupport) to activate the `PayOuts` feature. This process usually takes 24 hours. If you choose to contact PayPal via email, use the following screenshot as an example of how to complete the form.
 ![](../../images/merchant/pp-contact-support.png)
@@ -360,29 +367,29 @@ If your PayPal account is not a business account, you must:
 
 **Go to PayPal**
 
-- Go to https://developer.paypal.com/developer/applications/ and in the left menu, click `My Apps & Credentials`. 
+- Go to https://developer.paypal.com/developer/applications/ and in the left menu, click `My Apps & Credentials`.
 ![](../../images/merchant/pp-apps.png)
-- The main section header will say `My Apps & Credentials`. Below it, there will a `sandbox` and a `live` button. 
-- Click the `live`  button.  
+- The main section header will say `My Apps & Credentials`. Below it, there will a `sandbox` and a `live` button.
+- Click the `live`  button.
 - Click `Create App` to create a new `live` PayPal REST application and enter the following:
-![](../../images/merchant/pp-new-app.png)   
+![](../../images/merchant/pp-new-app.png)
    - Name: `vwala commission payments` (optional)
    - Email: *Your PayPal business account's email address*
    - Save the form
-- Open the app that you have just created (make sure you are using the **live version**). You should now see the applications' `client id` and `secret`. You will need to click `show` to reveal the secret. 
+- Open the app that you have just created (make sure you are using the **live version**). You should now see the applications' `client id` and `secret`. You will need to click `show` to reveal the secret.
    - Copy and paste the `client id` and `secret` fields into the vwa.la `customise > commission payment methods` form (instructions below).
    ![](../../images/merchant/pp-live-credentials.png)
    - Ensure that the following options are enabled for the application.
-   ![](../../images/merchant/pp-live-settings.png)   
- 
-  
+   ![](../../images/merchant/pp-live-settings.png)
+
+
 **Go to vwa.la**
 
 - Go to `customise > commission payment methods`.
 - In the `PayPal setup` section, choose `advanced`. This will prompt you to copy & paste your PayPal `client Id` and `secret` from the previous step.
 - Click `save` to save your changes.
 - To verify that your setup is correct, click `test`
-![](../../images/merchant/pp-setup.png)   
+![](../../images/merchant/pp-setup.png)
 
 
 
