@@ -11,7 +11,7 @@
     "help"
   ],
   "scripts": {
-    "setnode": "source $NVM_DIR/nvm.sh && nvm use 20",
+    "setnode": "source $NVM_DIR/nvm.sh && nvm use 22",
     "clean": "gatsby clean && rm -rf lib node_modules",
     "cleannode": "rm -rf lib node_modules",
     "generate": "npm run setnode && tsc ./utils/content-generator.ts && node ./utils/content-generator.js",
